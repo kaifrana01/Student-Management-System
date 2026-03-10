@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Students{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Search Students</h2>
+</div>
+
+<div class="search-container">
+    <form method="POST" action="{{ url_for('search_student') }}">
+        <div class="search-box">
+            <input type="text" 
+                   name="search_term" 
+                   placeholder="Search by name, roll number, or email..." 
+                   required
+                   autofocus>
+            <button type="submit" class="btn btn-primary">🔍 Search</button>
+        </div>
+    </form>
+</div>
+
+<div class="info-box">
+    <p>💡 You can search students by their name, roll number, or email address.</p>
+</div>
+{% endblock %}

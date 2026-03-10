@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Search Results for "{{ search_term }}"</h2>
+    <a href="{{ url_for('search_student') }}" class="btn btn-secondary">New Search</a>
+</div>
+
+{% if students %}
+<p class="result-count">Found {{ students|length }} student(s)</p>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Roll Number</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Year</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student['roll_number'] }}</td>
+                <td>{{ student['name'] }}</td>
+                <td>{{ student['email'] }}</td>
+                <td>{{ student['course'] }}</td>
+                <td>Year {{ student['year'] }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('view_student', id=student['id']) }}" class="btn btn-small btn-info">View</a>
+                    <a href="{{ url_for('edit_student', id=student['id']) }}" class="btn btn-small btn-warning">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No students found matching "{{ search_term }}"</p>
+    <a href="{{ url_for('search_student') }}" class="btn btn-primary">Try Another Search</a>
+</div>
+{% endif %}
+{% endblock %}
